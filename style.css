@@ -228,9 +228,16 @@ section {
     list-style: none;
 }
 
+.education h3 {
+    font-family: var(--serif-font);
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+}
+
 .edu-list li {
     display: flex;
-    gap: 2rem;
+    align-items: baseline;
+    gap: 1.5rem;
     margin-bottom: 2rem;
 }
 
@@ -238,6 +245,8 @@ section {
     font-weight: 600;
     color: var(--secondary-color);
     min-width: 100px;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
 }
 
 .edu-detail strong {
