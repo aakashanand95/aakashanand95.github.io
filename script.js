@@ -111,3 +111,12 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         a.addEventListener('click', function () { setOpen(false); });
     });
 })();
+
+// Always fetch the latest CV PDF (bypass browser cache)
+(function () {
+    document.querySelectorAll('a[href$="Curriculum_Vitae_Aakash_Anand.pdf"]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            a.href = '/cv/Curriculum_Vitae_Aakash_Anand.pdf?t=' + Date.now();
+        });
+    });
+})();
