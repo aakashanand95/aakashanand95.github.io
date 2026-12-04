@@ -554,3 +554,18 @@ footer {
         font-size: 2rem;
     }
 }
+.profile-text .beyond {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.beyond-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+    font-weight: 600;
+}
