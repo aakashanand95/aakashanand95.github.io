@@ -76,3 +76,38 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
+
+// Light / dark mode toggle
+(function () {
+    var btn = document.querySelector('.theme-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function isDark() {
+        var t = root.getAttribute('data-theme');
+        return t ? t === 'dark' : mq.matches;
+    }
+    btn.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+})();
+
+// Mobile menu
+(function () {
+    var btn = document.querySelector('.menu-toggle');
+    var hdr = document.querySelector('header');
+    if (!btn || !hdr) return;
+    function setOpen(open) {
+        hdr.classList.toggle('menu-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    btn.addEventListener('click', function () {
+        setOpen(!hdr.classList.contains('menu-open'));
+    });
+    document.querySelectorAll('nav ul a').forEach(function (a) {
+        a.addEventListener('click', function () { setOpen(false); });
+    });
+})();
