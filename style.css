@@ -830,3 +830,74 @@ footer,
 .pub-note .pub-link {
     margin-left: 0.25rem;
 }
+
+/* ---- Background options (choose with class on <body>) ---- */
+.hero-waves, .hero-aurora { display: none; }
+
+/* Option B: graph-paper grid */
+body.bg-grid .hero-paths { display: none; }
+body.bg-grid .hero {
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(var(--grid-line-soft) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line-soft) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    -webkit-mask-image: none;
+}
+body.bg-grid .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 25% 50%, var(--bg-color) 25%, transparent 75%);
+    pointer-events: none;
+}
+
+/* Option C: undulating channel walls */
+body.bg-waves .hero-paths { display: none; }
+body.bg-waves .hero-waves {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: var(--path-opacity);
+    -webkit-mask-image: linear-gradient(to right, transparent 5%, #000 55%);
+    mask-image: linear-gradient(to right, transparent 5%, #000 55%);
+}
+.hero-waves path { fill: none; stroke-width: 1.5; }
+.hero-waves .w-main { stroke: var(--path-main); }
+.hero-waves .w-accent { stroke: var(--path-accent); stroke-width: 2; }
+
+/* Option D: soft colour glow */
+body.bg-aurora .hero-paths { display: none; }
+body.bg-aurora .hero-aurora {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.hero-aurora span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: var(--glow-opacity);
+}
+.hero-aurora span:nth-child(1) { width: 560px; height: 560px; right: -120px; top: -4%; background: var(--glow-1); }
+.hero-aurora span:nth-child(2) { width: 460px; height: 460px; right: 20%; bottom: -12%; background: var(--glow-2); }
+.hero-aurora span:nth-child(3) { width: 340px; height: 340px; right: 6%; bottom: 14%; background: var(--glow-3); }
+
+:root { --grid-line: rgba(74, 93, 78, 0.10); --grid-line-soft: rgba(74, 93, 78, 0.05); --glow-opacity: 0.5; --glow-1: #A9C2AC; --glow-2: #EBCFA8; --glow-3: #E7B4A1; }
+:root[data-theme="dark"] { --grid-line: rgba(157, 181, 161, 0.10); --grid-line-soft: rgba(157, 181, 161, 0.045); --glow-opacity: 0.26; --glow-1: #56775D; --glow-2: #7A5A35; --glow-3: #7A3F2E; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --grid-line: rgba(157, 181, 161, 0.10); --grid-line-soft: rgba(157, 181, 161, 0.045); --glow-opacity: 0.26; --glow-1: #56775D; --glow-2: #7A5A35; --glow-3: #7A3F2E; }
+}
+
+@media (max-width: 768px) {
+    .hero-aurora span { filter: blur(70px); }
+    .hero-aurora span:nth-child(1) { width: 300px; height: 300px; right: -120px; top: 2%; }
+    .hero-aurora span:nth-child(2) { width: 280px; height: 280px; right: auto; left: -60px; bottom: -6%; }
+    .hero-aurora span:nth-child(3) { width: 200px; height: 200px; right: -40px; bottom: 10%; }
+}
