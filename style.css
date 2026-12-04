@@ -818,3 +818,15 @@ footer,
         padding: 0.9rem 1.2rem;
     }
 }
+
+.pub-note {
+    margin-top: 0.75rem;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--border-color);
+    font-size: 0.9rem;
+    color: var(--muted-color);
+}
+
+.pub-note .pub-link {
+    margin-left: 0.25rem;
+}
