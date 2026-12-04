@@ -513,6 +513,7 @@ footer {
 .social-links .linkedin svg { color: #0A66C2; }
 .social-links .github svg { color: var(--text-color); }
 .social-links .orcid svg { color: #A6CE39; }
+.social-links .scholar svg { color: #4285F4; }
 
 .social-links a:hover {
     color: var(--secondary-color);
